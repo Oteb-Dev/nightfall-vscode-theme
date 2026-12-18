@@ -1,0 +1,12 @@
+diff --git a/palette.json b/palette.json
+index 12ab34c..56de78f 100644
+--- a/palette.json
++++ b/palette.json
+@@ -1,4 +1,5 @@
+
+{
+-  "accent": "#4477cc",
++  "accent": "#7DD3FC",
++  "theme": "Nightfall",
+"enabled": true
+}

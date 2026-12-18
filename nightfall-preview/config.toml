@@ -1,0 +1,43 @@
+# TOML: tipos escalares, arrays, arrays de tabelas e dotted keys.
+title = "Nightfall Theme"
+
+enabled = true
+version = 1.0
+created = 2026-12-13T13:48:00Z
+
+languages = ["TypeScript", "Python", "GraphQL"]
+
+hexadecimal = 0xDEAD_BEEF
+binary = 0b1101_0101
+infinity = inf
+not_a_number = nan
+
+regex = '''^[a-z]+\.[a-z]+$'''
+multiline = """
+Texto multilinha com "aspas"
+e caracteres de escape: \t.
+"""
+
+palette.background = "#11131B"
+palette.foreground = "#F8F8F2"
+palette.accent = "#7DD3FC"
+
+[editor]
+font_size = 14
+show_minimap = true
+indent_size = 4
+
+font = { family = "Fira Code", ligatures = true }
+
+[editor.cursor]
+style = "line"
+blink = "smooth"
+colors = ["#7DD3FC", "#C084FC"]
+
+[[profiles]]
+name = "compact"
+line_numbers = false
+
+[[profiles]]
+name = "review"
+line_numbers = true

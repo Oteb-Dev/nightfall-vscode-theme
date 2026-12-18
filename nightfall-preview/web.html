@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#11131B" />
+        <title>Galeria Nightfall</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+
+        <header class="site-header">
+            <nav aria-label="Navegação principal">
+                <a href="#overview" aria-current="page">Início</a>
+                <a href="#form">Formulário</a>
+            </nav>
+        </header>
+
+        <main id="overview" class="preview" data-theme="nightfall">
+            <h1 class="preview__title">Elementos HTML</h1>
+
+            <p>
+                Tags semânticas, <strong>ênfase</strong>, <em>ênfase secundária</em>,
+                <code>código</code> e <abbr title="HyperText Markup Language">HTML</abbr>.
+            </p>
+
+            <figure>
+                <svg viewBox="0 0 120 40" role="img" aria-labelledby="logo-title">
+                    <title id="logo-title">Logo vetorial de exemplo</title>
+
+                    <defs>
+                        <linearGradient id="gradient">
+                            <stop offset="0%" stop-color="#7DD3FC" />
+                            <stop offset="100%" stop-color="#C084FC" />
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M5 5h110v30H5z" fill="url(#gradient)" />
+                </svg>
+
+                <figcaption>SVG, atributos, identificadores e valores.</figcaption>
+            </figure>
+
+            <ol>
+                <li data-state="ready">Pronto</li>
+                <li data-state="pending">Pendente</li>
+            </ol>
+
+            <details>
+                <summary>Conteúdo recolhível</summary>
+                <p>Elementos de detalhes, summary e conteúdo aninhado.</p>
+            </details>
+
+            <dialog open aria-label="Diálogo de demonstração">
+                <p>Elemento dialog com atributo booleano.</p>
+            </dialog>
+
+            <form id="form" action="/preview" method="post">
+                <label for="theme">Tema</label>
+
+                <input id="theme" name="theme" list="theme-options" required />
+
+                <datalist id="theme-options">
+                    <option value="Nightfall"></option>
+                    <option value="Personalizado"></option>
+                </datalist>
+
+                <button type="submit">Aplicar</button>
+            </form>
+
+            <template id="token-row">
+                <tr><td class="token-name"></td><td class="token-value"></td></tr>
+            </template>
+        </main>
+
+        <script type="module">
+            const element = document.querySelector("[data-theme]");
+            element?.classList.toggle("is-ready", true);
+        </script>
+
+    </body>
+
+</html>

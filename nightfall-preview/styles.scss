@@ -1,0 +1,110 @@
+$background: #11131B;
+$foreground: #F8F8F2;
+$accent: #7DD3FC;
+
+$spacing: 1rem;
+
+$breakpoints: (
+    "small": 40rem,
+    "large": 72rem,
+);
+
+@use "sass:color";
+@use "sass:map";
+
+@mixin focus-ring($color: $accent) {
+    outline: 2px solid $color;
+    outline-offset: 3px;
+}
+
+@function fluid-size($min, $max) {
+    @return clamp($min, 2vw + 1rem, $max);
+}
+
+:root {
+    --surface: #{$background};
+    --text: #{$foreground};
+    color-scheme: dark;
+}
+
+@layer reset, components, utilities;
+
+@layer components {
+    .preview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: $spacing;
+        color: var(--text);
+        background:
+            radial-gradient(ellipse at top right, #7DD3FC22, transparent 55%),
+            var(--surface);
+        container-type: inline-size;
+        counter-reset: cards;
+
+        &__title {
+            font: 700 fluid-size(1.5rem, 3rem) / 1.1 "Inter", sans-serif;
+            color: color.mix($accent, $foreground, 18%);
+            text-wrap: balance;
+        }
+
+        > article {
+            counter-increment: cards;
+            padding: $spacing;
+            border: 1px solid color.adjust($foreground, $alpha: -0.75);
+            border-radius: 0.75rem;
+        }
+
+        article::before {
+            content: "Card " counter(cards);
+            color: color.scale($accent, $lightness: 20%);
+        }
+
+        :is(a, button, input):focus-visible {
+            @include focus-ring();
+        }
+
+        :where(a, button):hover {
+            color: color.complement($accent);
+        }
+
+        [data-state="ready"] {
+            view-transition-name: ready-state;
+        }
+    }
+
+    @container (width > 45rem) {
+        .preview {
+            grid-template-columns: 2fr 1fr;
+        }
+    }
+}
+
+@supports (backdrop-filter: blur(1rem)) {
+    .glass-panel {
+        backdrop-filter: blur(1rem) saturate(1.4);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .preview__title {
+        animation: enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@each $name, $width in $breakpoints {
+    .breakpoint-#{$name} {
+        min-width: $width;
+    }
+}

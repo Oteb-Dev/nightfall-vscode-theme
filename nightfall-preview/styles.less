@@ -1,0 +1,57 @@
+// Less: guarded mixins, detached rulesets, namespaces and interpolation.
+@surface: #11131B;
+@foreground: #F8F8F2;
+@accent: #7DD3FC;
+@spacing: 1rem;
+@breakpoint: 48rem;
+
+.utilities() {
+    .visually-hidden() {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    .focus-ring(@color: @accent) {
+        outline: 2px solid @color;
+        outline-offset: 3px;
+    }
+}
+
+.card(@kind) when (@kind = "interactive") {
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.card(@kind) when (@kind = "static") {
+    cursor: default;
+}
+
+#tokens {
+    @rules: {
+        border-radius: 0.75rem;
+        color: @foreground;
+    };
+
+    .preview-card {
+        @rules();
+        background: @surface;
+        padding: @spacing;
+
+        &:hover {
+            box-shadow: 0 1rem 2rem fade(@accent, 18%);
+        }
+
+        &:focus-visible {
+            .utilities.focus-ring();
+        }
+    }
+}
+
+@media (width >= @breakpoint) {
+    #tokens {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+}

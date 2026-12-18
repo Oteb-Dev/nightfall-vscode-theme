@@ -1,0 +1,27 @@
+{
+    // JSONC: comentários, literais numéricos e vírgulas finais.
+    "$schema": "https://example.invalid/theme.schema.json",
+
+    "name": "Nightfall",
+
+    "enabled": true,
+    "version": 1024,
+    "optional": null,
+
+    "palette": {
+        "background": "#11131B",
+        "foreground": "#F8F8F2",
+        "accent": "#7DD3FC"
+    },
+
+    "features": [
+        "regular expression",
+        "Unicode: noite 🌙",
+        "escaped quote: \""
+    ],
+
+    "build": {
+        "commit": "abc123",
+        "flags": [true, false, null]
+    }
+}

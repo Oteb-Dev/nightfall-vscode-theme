@@ -1,0 +1,8 @@
+# Arquivos de desenvolvimento do VS Code
+.vscode/**
+
+# Galeria de exemplos usada apenas durante o desenvolvimento
+nightfall-preview/**
+
+# Arquivos de testes locais
+testes/**

@@ -1,0 +1,77 @@
+# Schema: scalars, enums, inputs, interfaces, unions, directives e extensions.
+scalar HexColor
+
+enum ColorMode {
+    DARK
+    LIGHT
+    HIGH_CONTRAST
+}
+
+interface Named {
+    name: String!
+}
+
+type Theme implements Named {
+    name: String!
+    mode: ColorMode!
+    tokens(limit: Int = 20, prefix: String): [Token!]!
+}
+
+type Token implements Named {
+    name: String!
+    value: HexColor!
+    description: String
+}
+
+type ValidationError {
+    field: String!
+    message: String!
+}
+
+union SaveResult = Theme | ValidationError
+
+input ThemeInput {
+    name: String!
+    mode: ColorMode! = DARK
+    metadata: [String!]
+}
+
+directive @trace(label: String!) on FIELD | FRAGMENT_SPREAD
+
+type Query {
+    health: String!
+}
+
+extend type Query {
+    theme(name: String!): Theme
+    search(query: String!, first: Int = 10): [Named!]!
+}
+
+type Mutation {
+    saveTheme(input: ThemeInput!): SaveResult!
+}
+
+type Subscription {
+    tokenChanged(themeName: String!): Token!
+}
+
+# Executable document: aliases, variables, fragments, directives and nested args.
+query InspectTheme(
+    $name: String!
+    $showTokens: Boolean! = true
+    $prefix: String
+) {
+    selected: theme(name: $name) {
+        ...ThemeSummary
+        tokens(prefix: $prefix) @include(if: $showTokens) @trace(label: "preview") {
+            name
+            value
+            description
+        }
+    }
+}
+
+fragment ThemeSummary on Theme {
+    name
+    mode
+}

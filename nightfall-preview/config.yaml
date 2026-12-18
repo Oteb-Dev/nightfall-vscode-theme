@@ -1,0 +1,36 @@
+# Chaves, tags, anchors, aliases, blocos e escalares YAML.
+%YAML 1.2
+---
+theme: &theme Nightfall
+
+enabled: true
+version: 1.2
+
+created: 2026-12-13T13:48:00Z
+
+palette: &palette
+    background: "#11131B"
+    foreground: "#F8F8F2"
+    accent: "#7DD3FC"
+    aliases: [primary, interactive]
+
+preview:
+    theme: *theme
+    colors: *palette
+
+    languages:
+        - TypeScript
+        - Python
+        - GraphQL
+
+    folded_description: >-
+        Texto dobrado que une linhas adjacentes
+        em um único valor escalar.
+    literal_example: |+
+        Esta linha é preservada.
+        Esta também.
+
+    explicit_string: !!str 2026
+    flow_mapping: { state: ready, retries: 3 }
+
+...

@@ -1,0 +1,60 @@
+/* CSS: custom properties, cascade layers, logical properties, nesting and queries. */
+@layer reset, components, overrides;
+
+:root {
+    color-scheme: dark;
+    --surface: #11131B;
+    --text: #F8F8F2;
+    --accent: #7DD3FC;
+    font-family: system-ui, sans-serif;
+}
+
+@property --progress {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+@layer components {
+    .card {
+        display: grid;
+        grid-template-columns: subgrid;
+        gap: clamp(0.75rem, 2vw, 2rem);
+        padding-inline: 1.25rem;
+        border-inline-start: 2px solid var(--accent);
+        background: color-mix(in srgb, var(--surface), white 4%);
+
+        & > :is(h2, p) {
+            margin-block: 0;
+        }
+
+        &:has(input:checked) {
+            outline: 1px solid var(--accent);
+        }
+    }
+}
+
+@scope (.preview) to (.preview__footer) {
+    a:any-link {
+        text-decoration-thickness: from-font;
+    }
+}
+
+@container (inline-size > 40rem) {
+    .card {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    .progress {
+        animation: fill linear both;
+        animation-timeline: view();
+    }
+}
+
+@keyframes fill {
+    to {
+        --progress: 100%;
+    }
+}

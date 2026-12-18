@@ -1,0 +1,38 @@
+{
+	"name": "nightfall-theme",
+	"displayName": "Nightfall Theme",
+	"description": "Um tema escuro moderno e elegante para o Visual Studio Code.",
+
+	"icon": "Icon.png",
+
+	"publisher": "Oteb-Dev",
+	"version": "0.0.1",
+
+	"license": "MIT",
+
+
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Oteb-Dev/vscode-theme-nightfall.git"
+	},
+
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+
+
+	"categories": [
+		"Themes"
+	],
+
+
+	"contributes": {
+		"themes": [
+			{
+				"label": "Nightfall Theme",
+				"uiTheme": "vs-dark",
+				"path": "./themes/nightfall-color-theme.json"
+			}
+		]
+	}
+}
